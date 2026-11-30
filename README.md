@@ -36,6 +36,10 @@ assets/img/                 foto, favicon, screenshot proyek
 - Scroll halus memakai Lenis 1.3.27 (MIT) yang disimpan di `assets/vendor/lenis/` (tanpa CDN). Pengaturannya di bagian "Scroll halus (Lenis)" di `main.js`: `lerp` mengatur seberapa lama halaman meluncur (default 0.1), `duration` di klik menu mengatur lama perjalanan ke section. Di HP/tablet geser jari tetap bawaan perangkat.
 - Pengunjung yang memilih "kurangi gerakan" di HP/laptopnya melihat halaman diam dan utuh. Tanpa JavaScript, semua konten tetap tampil.
 
+## Setelah mengubah CSS atau JS
+
+Di `index.html`, file `style.css` dan `main.js` dimuat dengan `?v=...` (misalnya `style.css?v=20261130`). Setiap kali salah satunya diubah, naikkan angka itu (pakai tanggal hari ini). Tanpa itu, browser pengunjung bisa tetap memakai CSS lama yang tersimpan, sementara HTML-nya sudah baru, sehingga tampilan berantakan.
+
 ## Tombol WhatsApp melayang
 
 - Ada di akhir `index.html` (`<a class="wa-float">`) dan bagian "16. Tombol WhatsApp melayang" di `style.css`.
