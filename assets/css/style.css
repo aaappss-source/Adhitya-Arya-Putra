@@ -337,27 +337,41 @@ a {
   margin-top: 2rem;
 }
 
-/* Dua proyek teratas di sisi kanan hero: dua kartu bertumpuk miring.
-   Kartu pertama di kiri atas, kartu kedua di kanan bawah menumpuk sebagian. */
+/* Dua proyek teratas di sisi kanan hero: dua kartu bertumpuk.
+   data-slot="front": kiri atas, besar, paling depan.
+   data-slot="back": kanan bawah, lebih kecil dan redup, di belakang.
+   main.js menukar slot kedua kartu setiap 2 detik.
+   Hitungan (W = lebar kotak): kartu depan 86% W, kartu belakang 68% W
+   dengan pojok kiri atas di (32% W, 44% W). Geser memakai persen ukuran kartu itu sendiri:
+   32/86 = 37.21%, 44/53.75 = 81.86%, skala 68/86 = 0.7907. */
 .hero__work {
   position: relative;
-  aspect-ratio: 1 / 0.86;
+  aspect-ratio: 1 / 0.865;
   list-style: none;
 }
 
 .hero__work li {
   position: absolute;
-  width: 78%;
-}
-
-.hero__work li:first-child {
   top: 0;
   left: 0;
+  width: 86%;
+  transform-origin: 0 0;
 }
 
-.hero__work li:last-child {
-  right: 0;
-  bottom: 0;
+.hero__work li[data-slot="front"] {
+  z-index: 2;
+  transform: none;
+}
+
+.hero__work li[data-slot="back"] {
+  z-index: 1;
+  transform: translate(37.21%, 81.86%) scale(0.7907);
+  filter: brightness(0.62);
+}
+
+/* Nama proyek hanya terlihat di kartu depan */
+.hero__work li[data-slot="back"] .shot__label {
+  opacity: 0;
 }
 
 .shot {
@@ -996,23 +1010,29 @@ a {
   .motion .hero__lead { transition-delay: 0.38s; }
   .motion .hero__actions { transition-delay: 0.5s; }
 
-  /* Dua kartu proyek naik bergantian */
+  /* Dua kartu proyek naik bergantian saat halaman dibuka,
+     lalu bertukar posisi depan/belakang dengan mulus (transform dan filter tanpa jeda) */
+  .hero__work li {
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), filter 0.9s ease;
+  }
+
+  .hero__work .shot__label {
+    transition: opacity 0.4s ease;
+  }
+
   .motion .hero__work li {
     opacity: 0;
     translate: 0 40px;
-    transition: opacity 0.9s ease, translate 1.1s var(--ease-out);
+    transition: opacity 0.9s ease, translate 1.1s var(--ease-out),
+      transform 0.9s cubic-bezier(0.65, 0, 0.2, 1), filter 0.9s ease;
   }
 
-  .motion .hero__work li:first-child { transition-delay: 0.25s; }
-  .motion .hero__work li:last-child { transition-delay: 0.42s; }
+  .motion .hero__work li:first-child { transition-delay: 0.25s, 0.25s, 0s, 0s; }
+  .motion .hero__work li:last-child { transition-delay: 0.42s, 0.42s, 0s, 0s; }
 
-  /* Disorot: kartu sedikit terangkat dan naik ke depan */
+  /* Disorot: kartu sedikit terangkat */
   .shot {
     transition: translate 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
-  }
-
-  .hero__work li:hover {
-    z-index: 2;
   }
 
   .shot:hover {

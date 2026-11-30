@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 
   <!-- ?v=... memaksa browser mengambil versi terbaru. Naikkan angkanya setiap kali style.css atau main.js diubah. -->
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026113002">
   <script>
     // Tandai lebih awal bahwa animasi boleh jalan, supaya konten tidak berkedip sebelum main.js jalan.
     // Kalau main.js gagal dimuat, bagian atas tetap ditampilkan setelah 3 detik.
@@ -31,7 +31,7 @@
   </script>
   <!-- Lenis 1.3.27 (MIT): scroll halus untuk mouse dan trackpad, disimpan di repo supaya tidak bergantung CDN -->
   <script src="assets/vendor/lenis/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=20261130" defer></script>
+  <script src="assets/js/main.js?v=2026113002" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Langsung ke konten</a>
@@ -82,15 +82,16 @@
         </div>
 
         <!-- Dua proyek teratas (sama dengan dua .feature pertama di bagian Proyek).
-             Kalau urutan proyek berubah, ganti juga gambar, nama, dan tautan di sini. -->
+             Kalau urutan proyek berubah, ganti juga gambar, nama, dan tautan di sini.
+             data-slot: kartu "front" di depan, "back" di belakang; main.js menukarnya setiap 2 detik. -->
         <ul class="hero__work" aria-label="Proyek terbaru">
-          <li>
+          <li data-slot="front">
             <a class="shot" href="#natasya-makeup">
               <img src="assets/img/proyek-natasya-makeup.webp" alt="" width="1600" height="1000" fetchpriority="high">
               <span class="shot__label">Natasya Makeup <span>Website makeup artist</span></span>
             </a>
           </li>
-          <li>
+          <li data-slot="back">
             <a class="shot" href="#pengelola-tugas">
               <img src="assets/img/proyek-pengelola-tugas.webp" alt="" width="1600" height="1000">
               <span class="shot__label">Pengelola Tugas <span>Aplikasi web</span></span>

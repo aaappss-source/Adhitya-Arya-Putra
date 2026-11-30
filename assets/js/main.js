@@ -211,6 +211,37 @@
     document.querySelectorAll(".reveal, [data-split]").forEach(function (el) { watch(el, el); });
     document.querySelectorAll(".reveal-media").forEach(function (el) { watch(el.parentElement, el); });
 
+    // ---------- Kartu proyek di hero: depan dan belakang bertukar setiap 2 detik ----------
+    // Berhenti sementara saat kursor/jari di atas kartu, saat kartu difokus keyboard,
+    // saat hero tidak terlihat di layar, dan saat tab browser tidak aktif.
+    const work = document.querySelector(".hero__work");
+    const cards = work ? Array.from(work.querySelectorAll(":scope > li[data-slot]")) : [];
+    if (cards.length === 2) {
+      const SWAP_MS = 2000;
+      let paused = false;
+      let visible = true;
+      let timer = 0;
+      const swap = function () {
+        cards.forEach(function (li) { li.dataset.slot = li.dataset.slot === "front" ? "back" : "front"; });
+      };
+      const schedule = function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (!paused && visible && !document.hidden) swap();
+          schedule();
+        }, SWAP_MS);
+      };
+      work.addEventListener("pointerenter", function () { paused = true; });
+      work.addEventListener("pointerleave", function () { paused = false; schedule(); });
+      work.addEventListener("focusin", function () { paused = true; });
+      work.addEventListener("focusout", function () { paused = false; schedule(); });
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }).observe(work);
+      // Mulai setelah kedua kartu selesai muncul
+      setTimeout(schedule, 1200);
+    }
+
     // ---------- Mulai urutan pembuka hero (setelah satu frame supaya transisinya jalan) ----------
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { root.classList.add("is-ready"); });
