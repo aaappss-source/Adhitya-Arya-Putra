@@ -22,7 +22,8 @@ assets/img/                 foto, favicon, screenshot proyek
 
 ## Mengubah isi
 
-- Urutan halaman: hero (judul dan foto), layanan, proyek, tentang, tanya jawab, kontak.
+- Urutan halaman: hero (judul dan dua proyek teratas), layanan, proyek, tentang (dengan foto), tanya jawab, kontak.
+- Kartu di hero (`<ul class="hero__work">`) menampilkan dua proyek utama dan menuju ke proyeknya (`#natasya-makeup`, `#pengelola-tugas`). Kalau urutan proyek berubah, ganti juga gambar, nama, dan tautan di hero.
 - Proyek ada di bagian `<!-- PROYEK -->` di `index.html`. Dua proyek utama memakai `<article class="feature">` dan selalu tampil (di laptop: foto besar di kiri, judul dan deskripsi di kanan, lalu "Cocok untuk" dan "Fitur" berdampingan dan tombol di bawahnya; di HP bertumpuk). Proyek lain memakai `<article class="mini">` di dalam `<details class="more">`, jadi baru muncul setelah tombol "Lihat selengkapnya" diklik (tinggal salin bloknya).
 - Alur kerja ada di pertanyaan pertama bagian Tanya jawab (`<ol class="faq__steps">`).
 - Screenshot proyek disimpan di `assets/img/` dengan ukuran sekitar 1600x1000.

@@ -126,8 +126,15 @@
       const target = hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
       if (!target) return;
       event.preventDefault();
-      // Lenis sudah memperhitungkan scroll-padding-top di CSS (tinggi header + 1rem), jadi tanpa offset tambahan
-      lenis.scrollTo(target.id === "top" ? 0 : target, {
+      // Samakan dulu posisi yang dicatat Lenis dengan posisi halaman sebenarnya
+      // (bisa beda kalau halaman baru saja digeser jari sesaat sebelum diketuk)
+      if (Math.abs(lenis.animatedScroll - window.scrollY) > 1) {
+        lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+      }
+      // Tujuan: bagian atas section dikurangi scroll-padding-top di CSS (tinggi header + 1rem)
+      const padTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const y = target.id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - padTop;
+      lenis.scrollTo(Math.max(0, y), {
         duration: 1.1,
         onComplete: function () {
           if (location.hash !== hash) history.pushState(null, "", hash);
@@ -179,7 +186,7 @@
         el.style.setProperty("--d", Math.min(siblings.indexOf(el), 8) * group[1] + "ms");
       });
     });
-    document.querySelectorAll(".mini__media").forEach(function (el) {
+    document.querySelectorAll(".mini__media, .about__photo").forEach(function (el) {
       el.classList.add("reveal-media");
     });
 

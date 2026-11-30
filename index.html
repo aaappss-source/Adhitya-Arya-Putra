@@ -80,16 +80,22 @@
           </div>
         </div>
 
-        <figure class="hero__photo">
-          <picture>
-            <source type="image/webp" srcset="assets/img/adhitya-600.webp 600w, assets/img/adhitya-900.webp 900w" sizes="(min-width: 961px) 24rem, (min-width: 641px) 22rem, 90vw">
-            <img src="assets/img/adhitya-900.jpg"
-                 srcset="assets/img/adhitya-600.jpg 600w, assets/img/adhitya-900.jpg 900w"
-                 sizes="(min-width: 961px) 24rem, (min-width: 641px) 22rem, 90vw"
-                 width="900" height="1350" fetchpriority="high"
-                 alt="Foto Adhitya Arya Putra">
-          </picture>
-        </figure>
+        <!-- Dua proyek teratas (sama dengan dua .feature pertama di bagian Proyek).
+             Kalau urutan proyek berubah, ganti juga gambar, nama, dan tautan di sini. -->
+        <ul class="hero__work" aria-label="Proyek terbaru">
+          <li>
+            <a class="shot" href="#natasya-makeup">
+              <img src="assets/img/proyek-natasya-makeup.webp" alt="" width="1600" height="1000" fetchpriority="high">
+              <span class="shot__label">Natasya Makeup <span>Website makeup artist</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="shot" href="#pengelola-tugas">
+              <img src="assets/img/proyek-pengelola-tugas.webp" alt="" width="1600" height="1000">
+              <span class="shot__label">Pengelola Tugas <span>Aplikasi web</span></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -147,7 +153,7 @@
       <div class="wrap">
         <h2 class="h2" data-split id="proyek-title">Proyek</h2>
 
-        <article class="feature">
+        <article class="feature" id="natasya-makeup">
           <div class="feature__media" data-sl>
             <img class="feature__img" src="assets/img/proyek-natasya-makeup.webp" alt="Website Natasya Makeup: tampilan utama dan pilihan look di laptop, galeri hasil makeup dan formulir booking di HP" width="1600" height="1000" loading="lazy">
           </div>
@@ -170,7 +176,7 @@
           </dl>
         </article>
 
-        <article class="feature">
+        <article class="feature" id="pengelola-tugas">
           <div class="feature__media" data-sl>
             <img class="feature__img" src="assets/img/proyek-pengelola-tugas.webp" alt="Aplikasi Pengelola Tugas di tiga HP: daftar tugas dengan kegiatan, tampilan Time Blocking per jam, dan kalender, ditambah grafik tugas per kategori" width="1600" height="1000" loading="lazy">
           </div>
@@ -229,6 +235,16 @@
     <section class="section" id="tentang" aria-labelledby="tentang-title">
       <div class="wrap about">
         <h2 class="h2" data-split id="tentang-title">Tentang saya</h2>
+        <figure class="about__photo">
+          <picture>
+            <source type="image/webp" srcset="assets/img/adhitya-600.webp 600w, assets/img/adhitya-900.webp 900w" sizes="(min-width: 821px) 20rem, (min-width: 641px) 22rem, 90vw">
+            <img src="assets/img/adhitya-900.jpg"
+                 srcset="assets/img/adhitya-600.jpg 600w, assets/img/adhitya-900.jpg 900w"
+                 sizes="(min-width: 821px) 20rem, (min-width: 641px) 22rem, 90vw"
+                 width="900" height="1350" loading="lazy"
+                 alt="Foto Adhitya Arya Putra">
+          </picture>
+        </figure>
         <div class="prose">
           <p>
             Saya lulusan SMK jurusan Teknik Komputer dan Jaringan, sekarang kuliah S1 Manajemen

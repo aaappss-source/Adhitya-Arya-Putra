@@ -299,7 +299,7 @@ a {
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   align-items: center;
 }
@@ -337,17 +337,70 @@ a {
   margin-top: 2rem;
 }
 
-/* Foto di sisi kanan hero */
-.hero__photo {
-  overflow: hidden;
-  border-radius: 12px;
+/* Dua proyek teratas di sisi kanan hero: dua kartu bertumpuk miring.
+   Kartu pertama di kiri atas, kartu kedua di kanan bawah menumpuk sebagian. */
+.hero__work {
+  position: relative;
+  aspect-ratio: 1 / 0.86;
+  list-style: none;
 }
 
-.hero__photo img {
+.hero__work li {
+  position: absolute;
+  width: 78%;
+}
+
+.hero__work li:first-child {
+  top: 0;
+  left: 0;
+}
+
+.hero__work li:last-child {
+  right: 0;
+  bottom: 0;
+}
+
+.shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--tinta-2);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -16px rgba(3, 6, 16, 0.75);
+  color: var(--kertas);
+  text-decoration: none;
+}
+
+.shot img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: 50% 15%;
+}
+
+/* Nama proyek di pojok kiri atas kartu */
+.shot__label {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(17, 23, 43, 0.88);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.shot__label span {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--kabut);
+}
+
+.shot:hover .shot__label {
+  background: var(--tinta);
 }
 
 /* ---------- 6. Section umum ---------- */
@@ -637,16 +690,38 @@ a {
   margin-bottom: 1.5rem;
 }
 
-/* Laptop/tablet lebar: judul di kiri, cerita di kanan supaya tidak ada ruang kosong besar */
+.about__photo {
+  max-width: 22rem;
+  margin-bottom: 1.75rem;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.about__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+
+/* Laptop/tablet lebar: foto di kiri, judul dan cerita di kanan */
 @media (min-width: 821px) {
   .about {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-    gap: 2rem clamp(2rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    grid-template-areas:
+      "photo title"
+      "photo text";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
     align-items: start;
   }
 
-  .about .h2 {
+  .about .h2 { grid-area: title; }
+  .about .prose { grid-area: text; max-width: 60ch; }
+  .about__photo {
+    grid-area: photo;
+    max-width: none;
     margin-bottom: 0;
   }
 }
@@ -785,8 +860,8 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero__photo {
-    max-width: 22rem;
+  .hero__work {
+    max-width: 40rem;
   }
 
 }
@@ -854,12 +929,23 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero__photo {
+  .about__photo {
     max-width: none;
   }
 
-  .hero__photo img {
+  .about__photo img {
     aspect-ratio: 1 / 1;
+  }
+
+  .shot__label {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8125rem;
+  }
+
+  .shot__label span {
+    display: none;
   }
 }
 
@@ -910,30 +996,36 @@ a {
   .motion .hero__lead { transition-delay: 0.38s; }
   .motion .hero__actions { transition-delay: 0.5s; }
 
-  /* Foto terbuka dari bawah, isinya sedikit mengecil ke ukuran asli */
-  .motion .hero__photo {
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.15, 1) 0.2s;
+  /* Dua kartu proyek naik bergantian */
+  .motion .hero__work li {
+    opacity: 0;
+    translate: 0 40px;
+    transition: opacity 0.9s ease, translate 1.1s var(--ease-out);
   }
 
-  .motion .hero__photo img {
-    scale: 1.12;
-    transition: scale 1.6s var(--ease-out) 0.2s;
+  .motion .hero__work li:first-child { transition-delay: 0.25s; }
+  .motion .hero__work li:last-child { transition-delay: 0.42s; }
+
+  /* Disorot: kartu sedikit terangkat dan naik ke depan */
+  .shot {
+    transition: translate 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+
+  .hero__work li:hover {
+    z-index: 2;
+  }
+
+  .shot:hover {
+    translate: 0 -6px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 32px 60px -18px rgba(3, 6, 16, 0.85);
   }
 
   .motion.is-ready .hero__title .line > span,
   .motion.is-ready .hero__lead,
-  .motion.is-ready .hero__actions {
+  .motion.is-ready .hero__actions,
+  .motion.is-ready .hero__work li {
     opacity: 1;
     translate: none;
-  }
-
-  .motion.is-ready .hero__photo {
-    clip-path: inset(0 0 0 0);
-  }
-
-  .motion.is-ready .hero__photo img {
-    scale: 1;
   }
 
   /* ---- Muncul saat discroll (dipicu sekali oleh main.js) ---- */
@@ -1179,8 +1271,7 @@ a {
   .motion .reveal,
   .motion .reveal-media,
   .motion .reveal-media img,
-  .motion .hero__photo,
-  .motion .hero__photo img,
+  .motion .hero__work li,
   .motion [data-split] .w > span {
     opacity: 1 !important;
     translate: none !important;
